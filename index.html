@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi niña 💓</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            background: radial-gradient(circle at top, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+        }
+
+        .carta {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 25px;
+            width: 420px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            animation: aparecer 2s ease;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #ff4b7d;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+
+        #mensaje {
+            font-size: 18px;
+            color: #444;
+            line-height: 1.6;
+            min-height: 180px;
+        }
+
+        .firma {
+            margin-top: 25px;
+            font-style: italic;
+            color: #ff4b7d;
+            font-size: 18px;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .corazon {
+            position: absolute;
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.8);
+            animation: flotar linear infinite;
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(110vh) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="carta">
+        <h1>Para Ti, Mi Niña 💓</h1>
+        <div id="mensaje"></div>
+        <div class="firma">Te amo con toda mi alma 💓</div>
+    </div>
+
+    <script>
+        const texto = 
+        "No hay nada capaz de describir lo mucho que significas para mí.\n\n" +
+        "Eres la mujer que quiero en mi vida siempre.\n\n" +
+        "Prometo cuidarte, apoyarte y amarte en cada versión de nosotros.\n\n" +
+        "Eres lo mas bonito que me ha podido pasar en la vida.\n\n" +
+        "Me siento tan feliz y tan afortunado de tenerte conmigo. \n\n" +
+        "No olvides que aqui te estare esperando con todo el amor del mundo. \n\n" +
+        "Eres la niña de mis sueños. \n\n" +
+        "Y quiero amarte siempre, si es posible por el resto de mi vida. \n\n" +
+        "Gracias por hacerme feliz y por amarme en la manera como lo haces.";
+
+        let i = 0;
+        const velocidad = 40;
+        const contenedor = document.getElementById("mensaje");
+
+        function escribir() {
+            if (i < texto.length) {
+                contenedor.innerHTML += texto.charAt(i) === "\n" ? "<br>" : texto.charAt(i);
+                i++;
+                setTimeout(escribir, velocidad);
+            }
+        }
+
+        escribir();
+
+        function crearCorazon() {
+            const corazon = document.createElement("div");
+            corazon.classList.add("corazon");
+            corazon.innerHTML = "💓";
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.animationDuration = (Math.random() * 3 + 4) + "s";
+            document.body.appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 7000);
+        }
+
+        setInterval(crearCorazon, 350);
+    </script>
+
+</body>
+</html>
